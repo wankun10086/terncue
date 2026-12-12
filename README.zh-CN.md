@@ -1,6 +1,6 @@
 # TernCue
 
-[观看 41 秒演示](https://wankun10086.github.io/terncue/zh/tools/terncue/#demo) · [字幕翻译教程](https://wankun10086.github.io/terncue/zh/guides/translate-srt/) · [反馈建议](https://github.com/wankun10086/terncue/issues/new/choose)
+[观看 41 秒演示](https://wankun10086.github.io/ai-tools-global/zh/tools/terncue/#demo) · [字幕翻译教程](https://wankun10086.github.io/ai-tools-global/zh/guides/translate-srt/) · [反馈建议](https://github.com/wankun10086/terncue/issues/new/choose)
 
 [English](README.md) · Windows x64 · v0.1.0 · MIT
 
