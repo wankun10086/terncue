@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="src/TernCue.Core/TernCue.Core.csproj" />
+  <Project Path="src/TernCue/TernCue.csproj" />
+  <Project Path="tests/TernCue.Tests/TernCue.Tests.csproj" />
+</Solution>

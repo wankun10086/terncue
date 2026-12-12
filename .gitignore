@@ -1,0 +1,17 @@
+**/bin/
+**/obj/
+artifacts/
+.vs/
+.idea/
+.vscode/
+*.user
+*.suo
+*.log
+*.srt
+*.pfx
+*.pem
+*.key
+.env
+.env.*
+Thumbs.db
+.DS_Store
