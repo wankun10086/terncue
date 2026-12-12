@@ -1,7 +1,9 @@
 using System.Net;
 using System.Net.Http.Headers;
 using System.Net.Http.Json;
+using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Unicode;
 
 namespace TernCue.Core;
 
@@ -41,6 +43,12 @@ public sealed record LineInput(int Id, string Text);
 
 public sealed class Translator : IDisposable
 {
+    // Keep non-Latin subtitles readable inside the nested user message.
+    private static readonly JsonSerializerOptions InputJson = new(JsonSerializerDefaults.Web)
+    {
+        Encoder = JavaScriptEncoder.Create(UnicodeRanges.All)
+    };
+    private static readonly JsonDocumentOptions StrictJson = new() { AllowDuplicateProperties = false };
     private readonly HttpClient client;
     public Translator(HttpMessageHandler? handler = null)
     {
@@ -97,7 +105,7 @@ public sealed class Translator : IDisposable
             "Use natural concise phrasing. Return only a JSON object shaped like " +
             "{\"lines\":[{\"id\":1,\"text\":\"translation\"}]}. Keep one nonempty result per input, " +
             "in the same order, with exactly the same numeric IDs. Do not include explanations or code fences.";
-        string input = JsonSerializer.Serialize(new { target, lines }, JsonSerializerOptions.Web);
+        string input = JsonSerializer.Serialize(new { target, lines }, InputJson);
         var body = new Dictionary<string, object>
         {
             ["model"] = settings.Model,
@@ -124,12 +132,12 @@ public sealed class Translator : IDisposable
                     _ => Problem.Failure
                 });
 
-            using var document = JsonDocument.Parse(await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false));
+            using var document = JsonDocument.Parse(await response.Content.ReadAsByteArrayAsync(token).ConfigureAwait(false), StrictJson);
             var choice = document.RootElement.GetProperty("choices")[0];
             if (choice.TryGetProperty("finish_reason", out var reason) && reason.GetString() is not (null or "stop"))
                 throw new CueException(Problem.InvalidReply);
             string? text = choice.GetProperty("message").GetProperty("content").GetString();
-            using var output = JsonDocument.Parse(text ?? "");
+            using var output = JsonDocument.Parse(text ?? "", StrictJson);
             var results = output.RootElement.GetProperty("lines");
             if (results.GetArrayLength() != lines.Count) throw new CueException(Problem.InvalidReply);
             Dictionary<int, string> translations = [];

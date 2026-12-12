@@ -95,7 +95,7 @@ internal static class Program
         Check(ModelSettings.Resolve("http://127.0.0.1:9000/v1/").AbsolutePath == "/v1/chat/completions", "loopback base URL");
 
         var settings = new ModelSettings(ModelSettings.DefaultEndpoint, ModelSettings.DefaultModel, "example", true);
-        var cues = Subtitles.Parse(Example);
+        var cues = Subtitles.Parse(Example.Replace("there!", "你好！"));
         using var good = new Translator(new Handler(async (request, token) =>
         {
             Check(request.RequestUri?.AbsoluteUri == ModelSettings.DefaultEndpoint &&
@@ -106,7 +106,7 @@ internal static class Program
                 root.GetProperty("model").GetString() == "deepseek-flash", "DeepSeek settings");
             string payload = root.GetProperty("messages")[1].GetProperty("content").GetString()!;
             Check(!payload.Contains("00:00:") && !payload.Contains("example") && !payload.Contains("0007") &&
-                payload.Contains("Hello"), "only subtitle text and sequence IDs alongside target");
+                payload.Contains("Hello") && payload.Contains("你好"), "only subtitle text and sequence IDs alongside target");
             return Reply("""{"lines":[{"id":1,"text":"你好"},{"id":2,"text":"再见"}]}""");
         }));
         await good.FillAsync(settings, "Chinese", cues, (_, _) => { }, default);
@@ -114,6 +114,7 @@ internal static class Program
 
         foreach (var broken in new[]
         {
+            """{"lines":[{"id":2,"id":1,"text":"a"},{"id":2,"text":"b"}]}""",
             "not JSON", """{"lines":[]}""", """{"lines":[{"id":1,"text":"a"},{"id":1,"text":"b"}]}""",
             """{"lines":[{"id":2,"text":"b"},{"id":1,"text":"a"}]}""",
             """{"lines":[{"id":1,"text":"a"},{"id":2,"text":" "}]}""",
@@ -129,6 +130,25 @@ internal static class Program
                 continue;
             }
             throw new Exception("Malformed output accepted");
+        }
+
+        using (var redirect = new Translator(new Handler((_, _) =>
+        {
+            var response = new HttpResponseMessage(HttpStatusCode.Redirect);
+            response.Headers.Location = new Uri("https://redirect.example.com/");
+            response.Content = new StringContent("private provider message");
+            return Task.FromResult(response);
+        })))
+        {
+            try
+            {
+                await redirect.FillAsync(settings, "Chinese", cues, (_, _) => { }, default);
+                throw new Exception("Redirect accepted");
+            }
+            catch (CueException ex)
+            {
+                Check(ex.Problem == Problem.Failure && !ex.Message.Contains("private"), "redirect rejected and response not exposed");
+            }
         }
 
         cues = Enumerable.Range(1, 18).Select(id => new Cue(id, id.ToString(), "", $"line {id}")).ToList();
@@ -184,6 +204,13 @@ internal static class Program
             Check(((TextBlock)window.FindName("Filename")).Text == "last-train.srt", "import sample file");
             Capture(window, Path.Combine(directory, "import.png"));
         }
+        var password = (PasswordBox)window.FindName("Key");
+        password.Password = "mock";
+        ((ComboBox)window.FindName("Provider")).SelectedIndex = 1;
+        Check(password.Password.Length == 0, "provider change clears key");
+        password.Password = "mock";
+        ((TextBox)window.FindName("Endpoint")).Text = "http://localhost:1234/v1";
+        Check(password.Password.Length == 0, "endpoint change clears key");
         window.Close();
         app.Shutdown();
     }
