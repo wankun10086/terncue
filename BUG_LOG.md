@@ -17,3 +17,8 @@ Add an entry for each occurrence, including repeats. Include the date, ID, revis
 
 - The initial maintainer script failed on a branch without a build log. PowerShell consumed the unquoted Git path separator in the wrapper function. First reproduced on the website, then corrected in all three scripts.
 - Quote the literal `'--'` passed to Git. Verified that `pwsh -File scripts/Build.ps1 -Status` reports 0/2 before the first recorded build.
+
+### 2026-12-12 | BUILD-002 | Fixed | Line endings in the Windows test checkout
+
+- The first isolated workflow test used CRLF input with Git normalization disabled. The staged whitespace check stopped the fixture before its first checkpoint. No application build was affected.
+- Set `core.autocrlf=input` in the temporary repository only. Run `pwsh -File scripts/Test-Build.ps1` to check clean startup, branch isolation, failed builds, offline retry and a second pair.

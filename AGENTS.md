@@ -15,6 +15,8 @@ TernCue is a Windows WPF app. Keep SRT parsing, export and HTTP logic in TernCue
 
 ## Record each build and push every two successes
 
+After changes to the build workflow, run `pwsh -File scripts/Test-Build.ps1` to check failure handling, counting and retries against a temporary local remote. This test does not push to GitHub.
+
 - Count successful maintainer builds per repository and branch across sessions. Check [BUG_LOG.md](BUG_LOG.md) for related incidents first. Run `pwsh -File scripts/Build.ps1 -Status` to check the count.
 - Review the working tree, index and pending commits. Stage only relevant paths and inspect `git diff --cached`. Exclude credentials, environment files, private samples, build output and unrelated work.
 - For each update use `pwsh -File scripts/Build.ps1 -Message "Describe the change or validation"`. Count one success when the Release build and offline tests pass. Failures keep the prior count. Do not count individual steps, standalone tests, packaging, deployments or CI separately.
