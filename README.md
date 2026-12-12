@@ -27,6 +27,8 @@ UTF-8 SRT with or without BOM, up to 8 MiB, 50,000 cues and 8,000 UTF-16 units p
 
 ## Build and test
 
+For maintainer updates, check the [bug log](BUG_LOG.md), review and stage the intended changes, then use `pwsh -File scripts/Build.ps1 -Message "Describe the change"`. The script runs the Release build and offline tests, records each successful [checkpoint](BUILD_LOG.md) locally and pushes every second success. Use `-Status` to check progress and `-RetryPush` to retry a failed push. Follow the [project rules](AGENTS.md) to complete failure reports. The commands below leave Git untouched.
+
 On Windows with the .NET 10 SDK and PowerShell 7, run these commands from the repository root.
 
 ```powershell

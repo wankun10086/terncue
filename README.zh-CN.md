@@ -27,6 +27,8 @@
 
 ## 构建与测试
 
+维护更新先查看 [Bug 日志](BUG_LOG.md)，按[项目规则](AGENTS.md)审核并暂存相关改动，执行 `pwsh -File scripts/Build.ps1 -Message "本次更新说明"`。脚本运行 Release 构建和离线测试，每次成功写入[构建记录](BUILD_LOG.md)并本地提交，每两次成功推送并核对一次。使用 `-Status` 查看进度，`-RetryPush` 重试同步。失败时补全问题原因、修复和回归检查。下方普通开发命令不修改 Git。
+
 Windows 上安装 .NET 10 SDK 和 PowerShell 7 后，在仓库根目录执行下列命令。
 
 ```powershell
