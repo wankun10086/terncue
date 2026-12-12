@@ -1,5 +1,7 @@
 # TernCue
 
+[观看 41 秒演示](https://wankun10086.github.io/terncue/zh/tools/terncue/#demo) · [字幕翻译教程](https://wankun10086.github.io/terncue/zh/guides/translate-srt/) · [反馈建议](https://github.com/wankun10086/terncue/issues/new/choose)
+
 [English](README.md) · Windows x64 · v0.1.0 · MIT
 
 用自己的模型服务翻译单个 UTF-8 SRT 文件。原文和可编辑译文并排显示，校对后可另存双语字幕或纯译文。桌面应用在本机运行，模型翻译会请求你选择的服务。

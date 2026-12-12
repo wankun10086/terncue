@@ -1,0 +1,40 @@
+name: "Feedback · 试用反馈"
+description: "What did you try and where did you get stuck? 欢迎反馈实际操作体验。"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This report is public. Use invented examples. Never post keys, private subtitles, full paths or personal contact information.
+        本页公开可见，请使用虚构例句，切勿粘贴密钥、私有字幕、完整路径或个人联系方式。
+  - type: dropdown
+    id: stage
+    attributes:
+      label: "Which part? · 哪个环节？"
+      options:
+        - "Download and startup · 下载与启动"
+        - "Sample or import · 示例或导入"
+        - "Configuration and translation · 设置与翻译"
+        - "Review and export · 校对与导出"
+        - "Updating a translation · 修改已校对的字幕"
+        - "Other · 其他"
+    validations:
+      required: true
+  - type: textarea
+    id: task
+    attributes:
+      label: "What did you try? · 你想完成什么？"
+      description: "Share a minimal example and the result you expected. 请简述操作步骤和预期结果。"
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: "What happened? · 实际结果如何？"
+      description: "Could you export a usable SRT? What still needed work? 能否成功导出？还有哪些重复工作？"
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: "TernCue and Windows versions · 软件及系统版本"
+      placeholder: "v0.1.0, Windows 11 x64"

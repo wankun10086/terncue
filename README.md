@@ -1,5 +1,7 @@
 # TernCue
 
+[See the sample and 41-second demo](https://wankun10086.github.io/terncue/tools/terncue/#demo) · [SRT guide](https://wankun10086.github.io/terncue/guides/translate-srt/) · [Give feedback](https://github.com/wankun10086/terncue/issues/new/choose)
+
 [简体中文](README.zh-CN.md) · Windows x64 · v0.1.0 · MIT
 
 Translate one UTF-8 SubRip file at a time with your own model provider. Review the source beside editable translations, then save a bilingual or translated copy. TernCue runs locally. Model translation uses your chosen service.
